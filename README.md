@@ -29,3 +29,10 @@ The initial 8 creative studio listings (including concept references to Veil of 
 - Unauthenticated event submission can be spammed. Add server-side bot protection/rate limiting before depending on public analytics at scale.
 - Digital downloads, video delivery, and licensing are not implemented yet. Do not treat previews or sample prices as live inventory.
 - This is a static website, **not** a complete Printify integration. Real checkout requires secure Stripe backend, webhook verification, Printify order synchronization, tracking, tax and refund policies.
+
+## Wonder Tournament
+- Page: https://brando2moon.github.io/ctrlwonder-studio/tournament.html
+- The page uses original arena and Arbiter art, with the existing storefront merchandise link.
+- Shared voting requires the existing Supabase project to be active and `tournament-voting.sql` applied using the SQL editor or migration tooling. Until both are ready, the UI disables voting and does not show fabricated results.
+- The first poll asks the community to choose Kinetic Command or Gravity Forge. To change the poll, update the allowed choices in the backend and the frontend poll key/choices, preferably create a new poll key for each round.
+- Each visitor receives a random browser ID; the unique key prevents duplicate votes from the same ID. This is an informal community poll, not tamper-proof voting: clearing browser storage or creating new browser IDs can bypass that limit. Add verified user accounts and abuse protection before using polls for prizes or high-stakes decisions.
