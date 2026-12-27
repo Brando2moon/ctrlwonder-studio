@@ -30,9 +30,11 @@ The initial 8 creative studio listings (including concept references to Veil of 
 - Digital downloads, video delivery, and licensing are not implemented yet. Do not treat previews or sample prices as live inventory.
 - This is a static website, **not** a complete Printify integration. Real checkout requires secure Stripe backend, webhook verification, Printify order synchronization, tracking, tax and refund policies.
 
-## Wonder Tournament
-- Page: https://brando2moon.github.io/ctrlwonder-studio/tournament.html
-- The page uses original arena and Arbiter art, with the existing storefront merchandise link.
-- Shared voting requires the existing Supabase project to be active and `tournament-voting.sql` applied using the SQL editor or migration tooling. Until both are ready, the UI disables voting and does not show fabricated results.
-- The first poll asks the community to choose Kinetic Command or Gravity Forge. To change the poll, update the allowed choices in the backend and the frontend poll key/choices, preferably create a new poll key for each round.
-- Each visitor receives a random browser ID; the unique key prevents duplicate votes from the same ID. This is an informal community poll, not tamper-proof voting: clearing browser storage or creating new browser IDs can bypass that limit. Add verified user accounts and abuse protection before using polls for prizes or high-stakes decisions.
+## Wonder Tournament and customer accounts
+- Customer account: https://brando2moon.github.io/ctrlwonder-studio/account.html
+- Tournament: https://brando2moon.github.io/ctrlwonder-studio/tournament.html
+- The customer portal supports email/password sign-up, sign-in, password reset, display-name editing, and account-specific vote and order histories.
+- Activate the existing Supabase project, inspect existing tables, and apply `customer-accounts.sql`. This migration supersedes the earlier anonymous-browser poll proposal (`tournament-voting.sql`); it creates separate new tables. Do NOT apply the old proposal for the current account-based voting page.
+- In Supabase Auth, enable email/password signup with email confirmations, and allow `https://brando2moon.github.io/ctrlwonder-studio/account.html` in the Auth redirect URLs. Configure production SMTP for reliable verification and reset email delivery. Keep the existing admin redirect and admin RLS policies.
+- Profile rows and individual votes are visible only to their owning signed-in user. A unique (poll, user) key enforces one vote per account; a private database trigger increments public totals in the same transaction. Public users can read only the totals. Account sign-up and voting are not yet live until the backend setup is completed. The first poll is Kinetic Command vs Gravity Forge. Account creation is not a guarantee of one vote per *person*; consider bot and signup-abuse protection before high-stakes voting.
+- Order rows are readable only by their buyer; the browser cannot create or modify orders. The payment/Printify backend must write verified order records using server-only credentials after payment and update fulfillment status from trusted webhooks. No fake orders are displayed. Never put a Printify, Stripe, or Supabase secret/service-role key in public GitHub code.
